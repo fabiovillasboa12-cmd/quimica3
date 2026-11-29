@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equilíbrio Químico · Química 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@300;400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <section class="hero small" data-onda="equilibrio">
+    <div class="container">
+      <div class="frame">
+      <span class="eyebrow">Tema 02</span>
+      <h1>Equilíbrio <span class="accent">Químico</span></h1>
+      <p class="lead">Algumas reações parecem "parar" antes de os reagentes acabarem. Na verdade, elas continuam acontecendo nos dois sentidos, ao mesmo tempo e na mesma velocidade.</p>
+        <div class="hero-actions"><a class="btn" href="#conteudo">Começar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conteudo">
+    <div class="container">
+
+      <!-- 01 -->
+      <div class="content-block reveal">
+        <span class="idx">01</span>
+        <div>
+          <h3>A analogia da esteira</h3>
+          <p>Imagine uma pessoa correndo numa esteira ergométrica. Ela corre para a frente, mas a esteira corre para trás <strong>com a mesma velocidade</strong>. Resultado: a pessoa não sai do lugar, mesmo estando em movimento. Isso é um <strong>equilíbrio dinâmico</strong>: equilíbrio porque nada muda de posição, dinâmico porque tudo continua se movendo.</p>
+          <p>Se alguém aumentar a velocidade da esteira, a pessoa é empurrada para trás, mas reage correndo mais rápido e para num <strong>novo ponto de equilíbrio</strong>. Guarde essa ideia: é exatamente o que acontece com as reações químicas.</p>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="content-block reveal">
+        <span class="idx">02</span>
+        <div>
+          <h3>Reações reversíveis</h3>
+          <p>Costumamos imaginar que uma reação acontece até um dos reagentes acabar. Mas, em muitas reações, assim que os produtos começam a se formar, eles reagem entre si e <strong>regeneram os reagentes</strong>.</p>
+          <div class="definition"><b>Reação reversível</b> é aquela que acontece simultaneamente nos dois sentidos: a <b>reação direta</b> (reagentes → produtos) e a <b>reação inversa</b> (produtos → reagentes).</div>
+          <p>Ela é representada por duas setas em sentidos opostos. Um exemplo clássico, a 600 °C:</p>
+          <div class="equation">CO(g) + NO<sub>2</sub>(g) ⇌ CO<sub>2</sub>(g) + NO(g)
+            <small>O NO<sub>2</sub> é um gás vermelho-castanho; os outros são incolores.</small>
+          </div>
+          <p>Misturando CO e NO<sub>2</sub>, a cor vermelho-castanha enfraquece, mas <strong>nunca desaparece</strong>. E, se começarmos pelo caminho inverso (misturando CO<sub>2</sub> e NO, incolores), a mistura fica com <strong>o mesmo</strong> tom fraco. Nos dois casos, o sistema chega ao mesmo estado final: uma mistura de reagentes e produtos.</p>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="content-block reveal">
+        <span class="idx">03</span>
+        <div>
+          <h3>O estado de equilíbrio químico</h3>
+          <p>No início, só há reagentes, então a reação direta é rápida e a inversa não acontece. Com o tempo, os reagentes são consumidos e a velocidade direta (v<sub>1</sub>) <strong>diminui</strong>. Ao mesmo tempo, os produtos se acumulam e a velocidade inversa (v<sub>2</sub>) <strong>aumenta</strong>. Em certo momento, as duas se igualam:</p>
+          <div class="definition"><b>Equilíbrio químico</b> é o estado em que as velocidades das reações direta e inversa se igualam (v<sub>1</sub> = v<sub>2</sub>). A partir daí, as concentrações de reagentes e produtos ficam constantes.</div>
+          <div class="grid cols-2">
+            <figure class="chart-fig">
+              <svg class="chart" viewBox="0 0 400 300" role="img" aria-labelledby="g2t">
+                <title id="g2t">Concentrações de reagentes e produtos ao longo do tempo até o equilíbrio</title>
+                <line class="axis" x1="50" y1="20" x2="50" y2="250"/>
+                <line class="axis" x1="50" y1="250" x2="385" y2="250"/>
+                <line class="guide" x1="245" y1="20" x2="245" y2="250"/>
+                <path class="line c-cyan" d="M52,40 C90,120 140,175 200,192 C225,198 240,199 250,199 L380,199"/>
+                <path class="line c-gold" d="M52,248 C90,168 140,113 200,96 C225,90 240,89 250,89 L380,89"/>
+                <text x="16" y="135" transform="rotate(-90 16 135)" text-anchor="middle">Concentração (mol/L)</text>
+                <text x="218" y="280" text-anchor="middle">Tempo</text>
+                <text x="250" y="36" class="t-white">equilíbrio</text>
+                <text x="300" y="80" class="t-gold">Produtos</text>
+                <text x="300" y="190" class="t-cyan">Reagentes</text>
+              </svg>
+              <figcaption>Concentrações × tempo: a partir do equilíbrio, as curvas formam patamares (ficam constantes), mas não precisam ser iguais.</figcaption>
+            </figure>
+            <figure class="chart-fig">
+              <svg class="chart" viewBox="0 0 400 300" role="img" aria-labelledby="g3t">
+                <title id="g3t">Velocidades das reações direta e inversa ao longo do tempo</title>
+                <line class="axis" x1="50" y1="20" x2="50" y2="250"/>
+                <line class="axis" x1="50" y1="250" x2="385" y2="250"/>
+                <line class="guide" x1="245" y1="20" x2="245" y2="250"/>
+                <path class="line c-cyan" d="M52,40 C110,120 170,150 245,150 L380,150"/>
+                <path class="line c-gold" d="M52,248 C110,180 170,152 245,150"/>
+                <text x="16" y="135" transform="rotate(-90 16 135)" text-anchor="middle">Velocidade</text>
+                <text x="218" y="280" text-anchor="middle">Tempo</text>
+                <text x="250" y="36" class="t-white">equilíbrio</text>
+                <text x="80" y="60" class="t-cyan">v₁ (direta)</text>
+                <text x="120" y="230" class="t-gold">v₂ (inversa)</text>
+                <text x="290" y="138" class="t-white">v₁ = v₂</text>
+              </svg>
+              <figcaption>Velocidades × tempo: a direta cai, a inversa sobe, e as duas se encontram no equilíbrio.</figcaption>
+            </figure>
+          </div>
+          <p style="margin-top:24px">Entre as moléculas, as reações <strong>continuam acontecendo</strong>: se 10 moléculas de reagente são consumidas, outras 10 são refeitas no mesmo instante. Por isso o equilíbrio é <strong>dinâmico</strong>, e não estático. Toda reação reversível em sistema fechado chega ao equilíbrio e nunca é completa: sempre sobra um pouco de reagente.</p>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="content-block reveal">
+        <span class="idx">04</span>
+        <div>
+          <h3>Deslocamento do equilíbrio: Princípio de Le Chatelier</h3>
+          <p>Um equilíbrio pode ser "perturbado" por fatores externos. O sistema então favorece uma das reações (direta ou inversa) até atingir um <strong>novo equilíbrio</strong>, como a pessoa na esteira acelerada. Dizemos que o equilíbrio se <strong>deslocou</strong> para a direita (mais produtos) ou para a esquerda (mais reagentes).</p>
+          <div class="definition"><b>Princípio de Le Chatelier:</b> quando um fator externo age sobre um sistema em equilíbrio, este se desloca no sentido de <b>minimizar</b> a ação do fator aplicado.</div>
+          <div class="grid cols-3" style="margin-top:24px">
+            <div class="card">
+              <span class="chip up">Concentração</span>
+              <h3>Adicionar ou retirar</h3>
+              <ul>
+                <li><strong>Adicionar</strong> uma substância desloca o equilíbrio para o lado que a <strong>consome</strong> (lado oposto).</li>
+                <li><strong>Retirar</strong> uma substância desloca para o lado que a <strong>repõe</strong> (mesmo lado).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="chip up">Pressão</span>
+              <h3>Só com gases</h3>
+              <ul>
+                <li><strong>Aumentar</strong> a pressão desloca para o lado de <strong>menor</strong> volume (menos mols de gás).</li>
+                <li><strong>Diminuir</strong> a pressão desloca para o lado de <strong>maior</strong> volume.</li>
+                <li>Se o número de mols de gás é igual dos dois lados, a pressão não influi.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="chip up">Temperatura</span>
+              <h3>Calor como "reagente"</h3>
+              <ul>
+                <li><strong>Aquecer</strong> desloca no sentido <strong>endotérmico</strong> (que absorve calor).</li>
+                <li><strong>Resfriar</strong> desloca no sentido <strong>exotérmico</strong> (que libera calor).</li>
+                <li>É o único fator que muda o valor da constante de equilíbrio.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:22px"><strong>E o catalisador?</strong> Ele acelera igualmente as reações direta e inversa. O equilíbrio é atingido mais rápido, mas <strong>não se desloca</strong>: o rendimento não muda.</p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="content-block reveal">
+        <span class="idx">05</span>
+        <div>
+          <h3>Simulador: teste o Princípio de Le Chatelier</h3>
+          <p>A síntese da amônia (processo Haber-Bosch) é a base da produção de adubos no mundo todo. A reação direta é <strong>exotérmica</strong> (ΔH &lt; 0). Escolha uma perturbação e veja para onde o equilíbrio se desloca:</p>
+          <div class="sim" data-sim="lechatelier">
+            <div class="lc-eq">
+              <span class="lc-side" data-lado="esq">N<sub>2</sub>(g) + 3 H<sub>2</sub>(g)</span>
+              <span class="lc-arrows"><span data-seta="dir">⟶</span><span data-seta="esq">⟵</span></span>
+              <span class="lc-side" data-lado="dir">2 NH<sub>3</sub>(g)</span>
+            </div>
+            <div class="lc-buttons">
+              <button data-caso="addN2">+ N₂</button>
+              <button data-caso="addNH3">+ NH₃</button>
+              <button data-caso="remNH3">− NH₃</button>
+              <button data-caso="pMais">↑ Pressão</button>
+              <button data-caso="pMenos">↓ Pressão</button>
+              <button data-caso="tMais">↑ Temperatura</button>
+              <button data-caso="tMenos">↓ Temperatura</button>
+              <button data-caso="cat">+ Catalisador</button>
+            </div>
+            <div class="lc-result">Clique em um botão acima.</div>
+          </div>
+          <p class="note">Repare no dilema da indústria: temperatura baixa favorece o rendimento, mas deixa a reação lenta. Por isso usa-se um meio-termo de temperatura, alta pressão e catalisador de ferro.</p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="content-block reveal">
+        <span class="idx">06</span>
+        <div>
+          <h3>Exemplos do cotidiano</h3>
+          <div class="grid cols-2" style="margin-top:8px">
+            <div class="card">
+              <span class="kicker">Pressão e temperatura</span>
+              <h3>O gás do refrigerante</h3>
+              <div class="equation" style="font-size:15px;margin:10px 0">CO<sub>2</sub>(g) + H<sub>2</sub>O(l) ⇌ H<sub>2</sub>CO<sub>3</sub>(aq)</div>
+              <p>Fechada, a garrafa está sob pressão e o gás fica dissolvido. Ao abrir, a pressão cai e o equilíbrio se desloca para a esquerda, liberando as bolhas de CO<sub>2</sub>. Quente, o refrigerante "perde o gás" ainda mais rápido.</p>
+            </div>
+            <div class="card">
+              <span class="kicker">Concentração</span>
+              <h3>Respirar na altitude</h3>
+              <div class="equation" style="font-size:15px;margin:10px 0">Hb + O<sub>2</sub> ⇌ HbO<sub>2</sub></div>
+              <p>A hemoglobina (Hb) transporta o oxigênio no sangue. Em grandes altitudes há menos O<sub>2</sub> no ar, o equilíbrio se desloca para a esquerda e a pessoa sente cansaço. Com o tempo, o corpo produz mais hemoglobina e desloca o equilíbrio de volta para a direita. Por isso atletas treinam na altitude.</p>
+            </div>
+            <div class="card">
+              <span class="kicker">Concentração (água)</span>
+              <h3>O "galinho do tempo"</h3>
+              <div class="equation" style="font-size:13px;margin:10px 0">[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 4 Cl<sup>−</sup> ⇌ [CoCl<sub>4</sub>]<sup>2−</sup> + 6 H<sub>2</sub>O</div>
+              <p>O enfeite é coberto por um sal de cobalto. Com o ar úmido (mais água), o equilíbrio vai para a esquerda e ele fica <strong>rosa</strong>. Com o ar seco, vai para a direita e ele fica <strong>azul</strong>.</p>
+            </div>
+            <div class="card">
+              <span class="kicker">Equilíbrio na natureza</span>
+              <h3>A camada de ozônio</h3>
+              <div class="equation" style="font-size:15px;margin:10px 0">3 O<sub>2</sub>(g) ⇌ 2 O<sub>3</sub>(g)</div>
+              <p>Na estratosfera, o ozônio se forma e se decompõe continuamente, em equilíbrio dinâmico, absorvendo a radiação ultravioleta. Os CFCs liberam cloro, que acelera a decomposição do O<sub>3</sub> e desloca o equilíbrio, afinando a camada.</p>
+            </div>
+          </div>
+          <p class="placeholder" style="margin-top:22px">Opcional: adicionar aqui fotos do grupo com algum desses exemplos (ex.: refrigerante sendo aberto, galinho do tempo).</p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="content-block reveal">
+        <span class="idx">07</span>
+        <div>
+          <h3>Referências bibliográficas</h3>
+          <p>FELTRE, Ricardo. <em>Química</em>. 7. ed. São Paulo: Moderna, 2008. v. 2: Físico-química. Cap. 6: Equilíbrios químicos homogêneos, p. 206-241.</p>
+          <p>MORTIMER, Eduardo Fleury; MACHADO, Andréa Horta. <em>Química</em>: ensino médio. 2. ed. São Paulo: Scipione, 2013. v. 2. Cap. 4: Uma introdução ao estudo do equilíbrio químico.</p>
+          <p>REIS, Martha. <em>Química</em>. 2. ed. São Paulo: Ática, 2016. v. 2. Cap. 8: Equilíbrios moleculares, p. 175-200.</p>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a class="btn ghost" href="cinetica.html">← Cinética Química</a>
+        <a class="btn" href="equilibrio-ionico.html">Equilíbrio iônico da água →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/simuladores.js"></script>
+</body>
+</html>

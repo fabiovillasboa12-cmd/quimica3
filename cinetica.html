@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinética Química · Química 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@300;400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <section class="hero small" data-onda="cinetica">
+    <div class="container">
+      <div class="frame">
+      <span class="eyebrow">Tema 01</span>
+      <h1>Cinética <span class="accent">Química</span></h1>
+      <p class="lead">A ferrugem leva anos para corroer um portão; a dinamite explode em uma fração de segundo. A cinética química estuda essa diferença: a velocidade das reações e os fatores que a alteram.</p>
+        <div class="hero-actions"><a class="btn" href="#conteudo">Começar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conteudo">
+    <div class="container">
+
+      <!-- 01 -->
+      <div class="content-block reveal">
+        <span class="idx">01</span>
+        <div>
+          <h3>O que é a velocidade de uma reação?</h3>
+          <p>No dia a dia convivemos com reações muito lentas (formação do petróleo, ferrugem), rápidas (cozimento dos alimentos) e quase instantâneas (o <em>air bag</em> que infla numa batida). Muitas vezes queremos <strong>acelerar</strong> uma reação, como na panela de pressão; outras vezes queremos <strong>retardar</strong>, como ao guardar alimentos na geladeira. Controlar essa velocidade é um dos grandes objetivos da Química, principalmente na indústria, onde "tempo é dinheiro".</p>
+          <div class="definition"><b>Cinética química</b> é o estudo da velocidade das reações químicas e dos fatores que influem nessa velocidade.</div>
+          <p>Medir a velocidade de uma reação é medir <strong>quanto de reagente é consumido</strong> ou <strong>quanto de produto é formado</strong> por unidade de tempo. Usando a concentração em mol/L (indicada entre colchetes), a velocidade média é:</p>
+          <div class="equation">v<sub>m</sub> = |Δ[substância]| / Δt
+            <small>Δ[ ] = variação da concentração (mol/L) · Δt = intervalo de tempo. Usa-se o módulo porque a concentração dos reagentes diminui.</small>
+          </div>
+          <p>Em geral, a velocidade de uma reação <strong>diminui com o tempo</strong>: à medida que os reagentes são consumidos, há cada vez menos moléculas disponíveis para reagir.</p>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="content-block reveal">
+        <span class="idx">02</span>
+        <div>
+          <h3>Como as reações acontecem?</h3>
+          <p>Para duas substâncias reagirem, são necessárias duas condições: <strong>contato</strong> entre os reagentes e <strong>afinidade química</strong> (uma tendência natural para reagir). Por exemplo, o sódio reage tão rápido com o oxigênio do ar que precisa ser guardado em querosene, enquanto o ferro enferruja lentamente.</p>
+          <p>A <strong>Teoria das Colisões</strong> explica que as moléculas precisam se chocar para reagir. Mas nem todo choque produz reação. A velocidade depende de:</p>
+          <div class="grid cols-3" style="margin-top:20px">
+            <div class="card"><span class="num">a</span><h3>Frequência</h3><p>Quanto mais choques por segundo, mais moléculas reagem.</p></div>
+            <div class="card"><span class="num">b</span><h3>Energia</h3><p>Só choques fortes o suficiente (<strong>colisões efetivas</strong>) quebram as ligações dos reagentes.</p></div>
+            <div class="card"><span class="num">c</span><h3>Orientação</h3><p>Um choque "de frente", na posição certa, é mais eficaz que um choque "de raspão".</p></div>
+          </div>
+          <p style="margin-top:24px">No instante do choque efetivo, forma-se uma estrutura intermediária e instável chamada <strong>complexo ativado</strong>, em que as ligações antigas estão se rompendo e as novas, se formando. Para chegar a ele, as moléculas precisam vencer uma "montanha" de energia:</p>
+          <div class="definition"><b>Energia de ativação (E<sub>at</sub>)</b> é a energia mínima que as moléculas precisam ter, ao se chocarem, para que a reação aconteça. Quanto <b>menor</b> a energia de ativação, <b>mais rápida</b> a reação.</div>
+          <p>É por isso que um pedaço de carvão não pega fogo sozinho: ele precisa de um "empurrão" inicial (uma chama) para vencer a energia de ativação. Depois disso, a própria energia liberada mantém a queima.</p>
+
+          <figure class="chart-fig">
+            <svg class="chart" viewBox="0 0 640 360" role="img" aria-labelledby="g1t">
+              <title id="g1t">Gráfico de energia de uma reação exotérmica, com e sem catalisador</title>
+              <line class="axis" x1="60" y1="30" x2="60" y2="320"/>
+              <line class="axis" x1="60" y1="320" x2="610" y2="320"/>
+              <text x="18" y="180" transform="rotate(-90 18 180)" text-anchor="middle">Energia</text>
+              <text x="335" y="350" text-anchor="middle">Caminho da reação</text>
+              <line class="guide" x1="60" y1="240" x2="360" y2="240"/>
+              <line class="guide" x1="430" y1="280" x2="600" y2="280"/>
+              <line class="guide" x1="500" y1="240" x2="600" y2="240"/>
+              <path class="line c-cyan" d="M70,240 L150,240 C215,240 225,70 300,70 C375,70 390,280 460,280 L600,280"/>
+              <path class="line c-gold dash" d="M150,240 C215,240 235,160 300,160 C365,160 390,280 460,280"/>
+              <path class="arrow c-cyan" d="M290,236 L290,78 M284,90 L290,78 L296,90"/>
+              <path class="arrow c-gold" d="M312,236 L312,168 M306,180 L312,168 L318,180"/>
+              <path class="arrow" stroke="#fff" d="M570,244 L570,274 M564,264 L570,274 L576,264"/>
+              <text x="74" y="230" class="t-white">Reagentes</text>
+              <text x="470" y="305" class="t-white">Produtos</text>
+              <text x="300" y="56" text-anchor="middle" class="t-cyan">Complexo ativado</text>
+              <text x="388" y="112" class="t-cyan">E<tspan dy="4" font-size="11">at</tspan><tspan dy="-4"> sem catalisador</tspan></text>
+              <text x="300" y="266" text-anchor="middle" class="t-gold">E<tspan dy="4" font-size="11">at</tspan><tspan dy="-4"> com catalisador</tspan></text>
+              <text x="582" y="264" class="t-white">ΔH</text>
+            </svg>
+            <figcaption>Reação exotérmica: os produtos têm menos energia que os reagentes. A linha tracejada mostra o caminho com catalisador. A "montanha" fica mais baixa, mas o ΔH não muda.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="content-block reveal">
+        <span class="idx">03</span>
+        <div>
+          <h3>Fatores que alteram a velocidade das reações</h3>
+          <p>Tudo o que aumenta o número de choques ou a energia desses choques acelera a reação. Os principais fatores são:</p>
+          <div class="grid cols-2" style="margin-top:24px">
+            <div class="card">
+              <span class="chip up">↑ temperatura = ↑ velocidade</span>
+              <h3>Temperatura</h3>
+              <p>É um dos fatores que mais influem. Aquecer aumenta a agitação das moléculas: elas se chocam <strong>mais vezes</strong> e com <strong>mais energia</strong>, então uma parte maior delas supera a energia de ativação.</p>
+              <div class="ex"><b>No dia a dia</b>A panela de pressão cozinha mais rápido por atingir temperaturas maiores; a geladeira e o freezer retardam a deterioração dos alimentos.</div>
+            </div>
+            <div class="card">
+              <span class="chip up">↑ superfície = ↑ velocidade</span>
+              <h3>Superfície de contato</h3>
+              <p>Quando um reagente sólido está dividido em pedaços menores ou em pó, mais partículas ficam expostas ao outro reagente e o número de choques aumenta.</p>
+              <div class="ex"><b>No dia a dia</b>Um comprimido efervescente triturado reage muito mais rápido que o inteiro; lenha em gravetos queima mais rápido que um tronco.</div>
+            </div>
+            <div class="card">
+              <span class="chip up">↑ concentração = ↑ velocidade</span>
+              <h3>Concentração dos reagentes</h3>
+              <p>Mais moléculas no mesmo volume significa maior probabilidade de choques. A relação é descrita pela <strong>Lei da Velocidade</strong>:</p>
+              <div class="equation" style="font-size:17px">v = k · [A]<sup>m</sup> · [B]<sup>n</sup><small>k = constante de velocidade (depende da temperatura); m e n são determinados experimentalmente.</small></div>
+              <div class="ex"><b>No dia a dia</b>Abanar o carvão da churrasqueira fornece mais oxigênio e aviva o fogo.</div>
+            </div>
+            <div class="card">
+              <span class="chip up">↑ pressão = ↑ velocidade (gases)</span>
+              <h3>Pressão</h3>
+              <p>Em reações entre gases, aumentar a pressão aproxima as moléculas, o que equivale a aumentar a concentração. Resultado: mais choques e reação mais rápida.</p>
+              <div class="ex"><b>No dia a dia</b>Na indústria, a síntese da amônia é feita sob altas pressões.</div>
+            </div>
+            <div class="card">
+              <span class="chip up">energia extra = ↑ velocidade</span>
+              <h3>Luz e eletricidade</h3>
+              <p>Assim como o calor, a luz e a eletricidade fornecem energia para as moléculas superarem a energia de ativação. Reações provocadas pela luz são chamadas de <strong>fotoquímicas</strong>, como a fotossíntese.</p>
+              <div class="ex"><b>No dia a dia</b>A água oxigenada é vendida em frasco escuro porque a luz acelera sua decomposição; a faísca da vela faz a gasolina queimar no motor.</div>
+            </div>
+            <div class="card">
+              <span class="chip">menor E<sub>at</sub> = ↑ velocidade</span>
+              <h3>Catalisadores</h3>
+              <p>São substâncias que <strong>aumentam a velocidade</strong> de uma reação <strong>sem serem consumidas</strong>. Elas criam um novo caminho para a reação, com energia de ativação menor (veja o gráfico acima).</p>
+              <div class="ex"><b>No dia a dia</b>Enzimas da saliva na digestão, enzimas do sabão em pó e o catalisador do escapamento dos carros.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="content-block reveal">
+        <span class="idx">04</span>
+        <div>
+          <h3>Mais sobre os catalisadores</h3>
+          <p>Uma mistura de hidrogênio e oxigênio praticamente não reage à temperatura ambiente. Basta adicionar um pouco de platina em pó para ela explodir na hora: a platina age como <strong>catalisador</strong>. Pontos importantes:</p>
+          <ul>
+            <li>O catalisador <strong>não altera o ΔH</strong> da reação, nem a quantidade de produto formado (o rendimento). Ele só faz os produtos se formarem <strong>mais rápido</strong>.</li>
+            <li>Ele acelera tanto a reação direta quanto a inversa.</li>
+            <li>O que importa é a <strong>superfície</strong> do catalisador, não a quantidade. Por isso, quanto mais pulverizado, mais ativo.</li>
+            <li><strong>Inibidor</strong> é o oposto: diminui a velocidade da reação (muito usado como conservante de alimentos).</li>
+            <li><strong>Enzimas</strong> são catalisadores produzidos pelos seres vivos. A catalase do sangue, por exemplo, decompõe a água oxigenada em um ferimento, liberando o O<sub>2</sub> que forma a "espuminha".</li>
+          </ul>
+          <div class="equation">2 H<sub>2</sub>O<sub>2</sub>(aq) <span style="color:var(--muted)">—catalase→</span> 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g)</div>
+          <p class="note">Veja um catalisador em ação no vídeo do nosso grupo: na <a href="audiovisual.html">pasta de dente de elefante</a>, o iodeto de potássio faz essa mesma decomposição acontecer em segundos.</p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="content-block reveal">
+        <span class="idx">05</span>
+        <div>
+          <h3>Simulador: colisões entre moléculas</h3>
+          <p>Cada bolinha azul (A) e dourada (B) é uma molécula. Quando A e B se chocam com <strong>energia maior que a energia de ativação</strong>, formam o produto (roxo). Mude a temperatura, a concentração e ative o catalisador para ver o efeito na rapidez da reação.</p>
+          <div class="sim" data-sim="colisoes">
+            <div class="legend"><span><i class="dot-a"></i>Reagente A</span><span><i class="dot-b"></i>Reagente B</span><span><i class="dot-p"></i>Produto AB</span></div>
+            <canvas aria-label="Simulação de partículas colidindo"></canvas>
+            <div class="sim-controls">
+              <div><label>Temperatura <output data-out="temp">5</output></label><input type="range" name="temp" min="1" max="10" value="5"></div>
+              <div><label>Concentração <output data-out="conc">30</output></label><input type="range" name="conc" min="5" max="60" value="30"></div>
+              <div><label class="check"><input type="checkbox" name="cat"> Adicionar catalisador</label></div>
+              <div><button class="btn small" data-acao="reiniciar">Reiniciar</button></div>
+            </div>
+            <div class="sim-stats">
+              <span><b data-out="rapidez">0</b>reações nos últimos 5 s</span>
+              <span><b data-out="total">0</b>reações no total</span>
+              <span><b data-out="restantes">0</b>moléculas de A restantes</span>
+            </div>
+          </div>
+          <p class="note">Repare que, com o tempo, a rapidez diminui: os reagentes vão acabando. Com temperatura baixa e sem catalisador, quase nenhum choque é efetivo.</p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="content-block reveal">
+        <span class="idx">06</span>
+        <div>
+          <h3>Exemplos do cotidiano</h3>
+          <div class="grid cols-2" style="margin-top:8px">
+            <div class="card"><span class="kicker">Temperatura</span><h3>Geladeira e freezer</h3><p>O frio desacelera as reações dos micro-organismos que estragam os alimentos. Por isso as embalagens pedem: "conservar em local fresco e seco".</p></div>
+            <div class="card"><span class="kicker">Oxidação</span><h3>A maçã que escurece</h3><p>Ao morder uma maçã, as células rompidas liberam substâncias que se oxidam com o oxigênio do ar. A casca, coberta por uma fina camada de cera, protege o miolo dessa reação.</p></div>
+            <div class="card"><span class="kicker">Superfície de contato</span><h3>Pó que explode</h3><p>Pós muito finos (serragem, farinha, cereais em silos) têm enorme superfície de contato com o ar e podem entrar em combustão de forma explosiva.</p></div>
+            <div class="card"><span class="kicker">Catalisador</span><h3>Catalisador automotivo</h3><p>Uma "colmeia" de cerâmica com cerca de 1,5 g de metais preciosos (como paládio e ródio) acelera reações que transformam CO, NO<sub>x</sub> e hidrocarbonetos em CO<sub>2</sub>, H<sub>2</sub>O e N<sub>2</sub>, gases bem menos nocivos.</p></div>
+            <div class="card"><span class="kicker">Reação instantânea</span><h3>Air bag</h3><p>Numa batida, uma reação química praticamente instantânea produz gás nitrogênio e infla a bolsa em frações de segundo.</p></div>
+            <div class="card"><span class="kicker">Enzimas</span><h3>Sabão em pó</h3><p>Alguns sabões contêm enzimas que aceleram a quebra de manchas de gordura e de sangue, facilitando a lavagem mesmo em água fria.</p></div>
+          </div>
+          <p class="placeholder" style="margin-top:22px">Opcional: adicionar aqui fotos do grupo realizando algum desses experimentos (ex.: comprimido inteiro × triturado).</p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="content-block reveal">
+        <span class="idx">07</span>
+        <div>
+          <h3>Referências bibliográficas</h3>
+          <p>FELTRE, Ricardo. <em>Química</em>. 7. ed. São Paulo: Moderna, 2008. v. 2: Físico-química. Cap. 5: Cinética química, p. 166-205.</p>
+          <p>MORTIMER, Eduardo Fleury; MACHADO, Andréa Horta. <em>Química</em>: ensino médio. 2. ed. São Paulo: Scipione, 2013. v. 2. Cap. 3: Cinética química: controlando a velocidade das reações químicas.</p>
+          <p>REIS, Martha. <em>Química</em>. 2. ed. São Paulo: Ática, 2016. v. 2. Cap. 7: Cinética química, p. 149-174.</p>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a class="btn ghost" href="index.html">← Apresentação</a>
+        <a class="btn" href="equilibrio.html">Equilíbrio Químico →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/simuladores.js"></script>
+</body>
+</html>
