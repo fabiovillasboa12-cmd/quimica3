@@ -29,25 +29,21 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
 })();
 
 /* =========================================================
-   Hero: onda 3D feita de "moléculas"
+   Hero: ondas em camadas (roxas) que sobem para a direita,
+   com uma linha brilhante e um ponto destacado.
    Cada página escolhe um modo pelo atributo data-onda do <section class="hero">:
-   - (nenhum)     → onda decorativa
-   - "cinetica"   → controle de temperatura: moléculas mais agitadas e rápidas
-   - "equilibrio" → reação direta x inversa: as velocidades se igualam
-   - "ph"         → partículas claras (H₃O⁺) e escuras (OH⁻) conforme o pH
+   - (nenhum)     → ondas decorativas
+   - "cinetica"   → temperatura: ondas mais rápidas, altas e agitadas
+   - "equilibrio" → linha da reação direta x inversa: as velocidades se igualam
+   - "ph"         → pontos claros (H₃O⁺) e escuros (OH⁻) correndo na linha
    ========================================================= */
-(function ondaDeParticulas() {
+(function ondaHero() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
   const modo = hero.dataset.onda || "decorativa";
   const frame = hero.querySelector(".frame");
 
-  hero.insertAdjacentHTML("afterbegin", `
-    <canvas class="hero-wave" aria-hidden="true"></canvas>
-    <span class="deco deco-u" aria-hidden="true"></span>
-    <span class="deco deco-c" aria-hidden="true"></span>
-    <span class="deco deco-arrows" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="deco deco-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`);
+  hero.insertAdjacentHTML("afterbegin", `<canvas class="hero-wave" aria-hidden="true"></canvas>`);
 
   /* ----- painel de controle de cada modo ----- */
   const PAINEL = {
@@ -75,75 +71,20 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
 
   const cv = hero.querySelector(".hero-wave");
   const ctx = cv.getContext("2d");
-  let W, H, raio, N, M, prata, escura, visivel = true;
-
-  // bolinha sombreada desenhada uma vez e reaproveitada (fica leve)
-  function criarSprite(r, cores) {
-    const s = document.createElement("canvas");
-    const d = Math.ceil(r * 2 + 2);
-    s.width = s.height = d;
-    const c = s.getContext("2d");
-    const g = c.createRadialGradient(d * 0.38, d * 0.34, r * 0.1, d / 2, d / 2, r);
-    cores.forEach((cor, i) => g.addColorStop(i / (cores.length - 1), cor));
-    c.fillStyle = g; c.beginPath(); c.arc(d / 2, d / 2, r, 0, Math.PI * 2); c.fill();
-    return s;
-  }
-
-  // mede o espaço livre entre o título e o painel/texto de baixo, para centralizar a onda nele
-  const area = { cy: 0, gap: 0 };
-  function medir() {
-    const hb = hero.getBoundingClientRect();
-    const t = hero.querySelector("h1");
-    const baixo = [ui, hero.querySelector(".lead"), hero.querySelector(".hero-actions")]
-      .filter(Boolean).map(e => e.getBoundingClientRect().top - hb.top);
-    const topo = t ? t.getBoundingClientRect().bottom - hb.top : H * 0.3;
-    const base = baixo.length ? Math.min(...baixo) : H * 0.85;
-    area.cy = (topo + base) / 2;
-    area.gap = Math.max(140, base - topo);
-  }
+  let W, H, visivel = true;
 
   function tamanho() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = hero.clientWidth; H = hero.clientHeight;
-    medir();
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    raio = Math.min(4.4, Math.max(2.2, W / 360));
-    N = W < 700 ? 16 : 24;
-    M = Math.round((W * 0.92) / (raio * 1.85));
-    prata = criarSprite(raio * 2, ["#f4f4fa", "#9a9aac", "#2a2a34"]);
-    escura = criarSprite(raio * 2, ["#77778a", "#3a3a48", "#121218"]);
   }
 
-  // número "aleatório" fixo para cada bolinha (sempre o mesmo)
+  // número "aleatório" fixo para cada ponto (sempre o mesmo)
   const hash = (i, j) => { const x = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return x - Math.floor(x); };
 
-  const pts = [];
-  /* desenha uma fita de partículas
-     o: { fios, j0, cy, A, larg, fase, dir, jit, tJit, tipo(i,j) → sprite } */
-  function fita(o) {
-    const span = W * 0.92, cx = W / 2, D = 520;
-    for (let jj = 0; jj < o.fios; jj++) {
-      const s = jj / (o.fios - 1) - 0.5;
-      for (let i = 0; i < M; i++) {
-        const u = i / (M - 1);
-        const env = 0.18 + 0.82 * Math.sin(Math.PI * u);
-        const f = o.fase * o.dir;
-        const meio = o.A * env * (0.6 * Math.sin(Math.PI * 2 * 1.1 * u + f * 0.8)
-                                + 0.4 * Math.sin(Math.PI * 2 * 2.2 * u - f * 0.55 + 1));
-        const ang = Math.PI * 2 * 1.3 * u + f * 0.5;
-        const w = o.larg * env;
-        let tremor = 0;
-        if (o.jit) tremor = o.jit * Math.sin(o.tJit + hash(i, jj + o.j0) * 6.283);
-        const z = s * w * Math.cos(ang);
-        const p = D / (D + z);
-        pts.push([cx + (u - 0.5) * span * p, o.cy + (meio + s * w * Math.sin(ang) + tremor) * p, z, p, o.tipo(i, jj + o.j0)]);
-      }
-    }
-  }
-
   /* ----- estado de cada modo ----- */
-  const est = { fase: 0, fase2: 0, tJit: 0, k: 0, temp: 0.35, ph: 7, txt: "" };
+  const est = { fase: 0, fase2: 0, fundo: 0, tJit: 0, k: 0, temp: 0.35, ph: 7, txt: "" };
   const status = ui && ui.querySelector(".wave-status");
   const escrever = t => { if (status && t !== est.txt) { status.innerHTML = t; est.txt = t; } };
 
@@ -176,29 +117,67 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
     });
   }
 
+  /* ----- desenho ----- */
+  // altura de uma onda em xf (0 = esquerda, 1 = direita): baixa à esquerda, sobe à direita
+  function curva(xf, o) {
+    let y = H * (0.98 - o.sobe * Math.pow(xf, 1.25));
+    y -= o.A * (0.6 * Math.sin(Math.PI * 2 * o.f1 * xf + o.fase * o.dir)
+              + 0.4 * Math.sin(Math.PI * 2 * o.f2 * xf - o.fase * 0.7 * o.dir + 1.3));
+    if (o.rip) y += o.rip * Math.sin(xf * 70 + o.tR);         // agitação (temperatura)
+    return y;
+  }
+  function camada(o, cor1, cor2) {
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 6; x += 6) ctx.lineTo(x, curva(x / W, o));
+    ctx.lineTo(W, H); ctx.closePath();
+    const g = ctx.createLinearGradient(0, H * 0.25, 0, H);
+    g.addColorStop(0, cor1); g.addColorStop(1, cor2);
+    ctx.fillStyle = g; ctx.fill();
+  }
+  function linha(o, cor, brilho) {
+    ctx.save();
+    ctx.beginPath();
+    for (let x = 0; x <= W + 6; x += 6) ctx.lineTo(x, curva(x / W, o));
+    ctx.strokeStyle = cor; ctx.lineWidth = 2; ctx.shadowColor = brilho; ctx.shadowBlur = 14;
+    ctx.stroke(); ctx.restore();
+  }
+  function ponto(x, y, r, cor, halo) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
+    g.addColorStop(0, halo); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
   function desenhar(dt) {
     ctx.clearRect(0, 0, W, H);
-    pts.length = 0;
     const pequeno = W < 700;
-    const cy = area.cy;
-    const A = Math.min(H * (pequeno ? 0.07 : 0.11), area.gap * 0.2);
-    const larg = Math.min(H * (pequeno ? 0.13 : 0.2), area.gap * 0.4);
-    const sempre = () => prata;
+    const A = H * (pequeno ? 0.045 : 0.06), sobe = pequeno ? 0.32 : 0.55;
+    let vel = 1, amp = 1, rip = 0;
 
     if (modo === "cinetica") {
       const T = est.temp;
-      est.fase += dt * (0.35 + 2.4 * T);                 // mais quente → onda mais rápida
-      est.tJit += dt * (6 + 16 * T);                     // vibração das moléculas
-      fita({ fios: N, j0: 0, cy, A: A * (0.55 + 0.8 * T), larg, fase: est.fase, dir: 1,
-             jit: raio * 3.5 * T ** 1.5, tJit: est.tJit, tipo: sempre });
-    } else if (modo === "equilibrio") {
-      est.k += (1 - est.k) * Math.min(1, dt * 0.4);      // as velocidades vão se igualando (~8 s)
+      vel = 0.25 + 2.6 * T; amp = 0.55 + 0.9 * T; rip = H * 0.012 * T ** 1.3;
+      est.tJit += dt * (4 + 14 * T);
+    }
+    est.fundo += dt * 0.45 * (modo === "cinetica" ? vel : 1);
+    const f = est.fundo, base = { dir: 1, rip, tR: est.tJit };
+
+    // camadas de trás para a frente
+    camada({ ...base, sobe: sobe * 0.98, A: A * 1.1 * amp, f1: 1.1, f2: 2.0, fase: f }, "rgba(167,139,250,.30)", "rgba(76,29,149,.10)");
+    camada({ ...base, sobe: sobe * 0.78, A: A * amp, f1: 1.6, f2: 2.6, fase: f * 1.2 + 2, dir: -1 }, "rgba(139,92,246,.45)", "rgba(46,16,101,.55)");
+
+    if (modo === "equilibrio") {
+      est.k += (1 - est.k) * Math.min(1, dt * 0.4);       // as velocidades vão se igualando (~8 s)
       const fora = 1 - est.k;
-      est.fase += dt * (1 + 1.3 * fora);                 // direta começa rápida…
-      est.fase2 += dt * (1 - 0.85 * fora);               // …inversa começa lenta
-      const sep = Math.min(H * (pequeno ? 0.05 : 0.065), area.gap * 0.16), n = Math.round(N / 2);
-      fita({ fios: n, j0: 0, cy: cy - sep, A: A * (1 + 0.5 * fora), larg: larg * 0.55, fase: est.fase, dir: 1, tipo: () => prata });
-      fita({ fios: n, j0: 100, cy: cy + sep, A: A * (1 - 0.65 * fora), larg: larg * 0.55, fase: est.fase2, dir: -1, tipo: () => escura });
+      est.fase += dt * 0.6 * (1 + 1.3 * fora);            // direta começa rápida…
+      est.fase2 += dt * 0.6 * (1 - 0.85 * fora);          // …inversa começa lenta
+      const direta = { sobe: sobe * 0.88, A: A * (1 + 0.7 * fora), f1: 1.3, f2: 2.3, fase: est.fase, dir: 1 };
+      const inversa = { sobe: sobe * 0.66, A: A * (1 - 0.6 * fora), f1: 1.2, f2: 2.1, fase: est.fase2, dir: -1 };
+      linha(direta, "rgba(245,243,255,.95)", "rgba(221,214,254,.9)");
+      linha(inversa, "rgba(167,139,250,.95)", "rgba(139,92,246,.9)");
+      const xd = W * 0.62, xi = W * 0.38;
+      ponto(xd, curva(0.62, direta), 5, "#f5f3ff", "rgba(221,214,254,.55)");
+      ponto(xi, curva(0.38, inversa), 5, "#a78bfa", "rgba(139,92,246,.55)");
       escrever(est.k > 0.97
         ? "<b>Equilíbrio dinâmico:</b> v₁ = v₂. As duas reações continuam, na mesma velocidade."
         : "v₁ &gt; v₂: a reação direta ainda é mais rápida… as velocidades estão se igualando.");
@@ -206,37 +185,36 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
         est.avisou = true;
         window.miku?.("feliz", "Isso! <b>v₁ = v₂</b>, chegou no equilíbrio! ✨ Agora aperta “+ Reagente” pra bagunçar.");
       }
-    } else if (modo === "ph") {
-      est.fase += dt;
-      const fracH = (14 - est.ph) / 14;                  // pH baixo → mais H₃O⁺
-      fita({ fios: N, j0: 0, cy, A, larg, fase: est.fase, dir: 1, tipo: (i, j) => (hash(i, j) < fracH ? prata : escura) });
-      const ph = est.ph;
-      escrever(Math.abs(ph - 7) < 0.05
-        ? "pH 7 · <b>neutro</b>: H₃O⁺ e OH⁻ em quantidades iguais."
-        : ph < 7
-          ? `pH ${virgula(ph)} · <b>ácido</b>: predominam os íons H₃O⁺ (partículas claras).`
-          : `pH ${virgula(ph)} · <b>básico</b>: predominam os íons OH⁻ (partículas escuras).`);
     } else {
-      est.fase += dt;
-      fita({ fios: N, j0: 0, cy, A, larg, fase: est.fase, dir: 1, tipo: sempre });
+      est.fase += dt * 0.4 * vel;
+      const luz = { ...base, sobe: sobe * 0.86, A: A * 0.9 * amp, f1: 1.3, f2: 2.3, fase: est.fase + 1 };
+      linha(luz, "rgba(245,243,255,.9)", "rgba(196,181,253,.9)");
+      if (modo === "ph") {
+        const n = pequeno ? 22 : 40, fracH = (14 - est.ph) / 14;   // pH baixo → mais H₃O⁺
+        for (let i = 0; i < n; i++) {
+          const xf = (i + 0.5) / n, y = curva(xf, luz) - 9;
+          if (hash(i, 3) < fracH) ponto(W * xf, y, 3.6, "#f5f3ff", "rgba(221,214,254,.45)");
+          else ponto(W * xf, y, 3.6, "#3b0764", "rgba(124,58,237,.35)");
+        }
+        const ph = est.ph;
+        escrever(Math.abs(ph - 7) < 0.05
+          ? "pH 7 · <b>neutro</b>: H₃O⁺ e OH⁻ em quantidades iguais."
+          : ph < 7
+            ? `pH ${virgula(ph)} · <b>ácido</b>: predominam os íons H₃O⁺ (pontos claros).`
+            : `pH ${virgula(ph)} · <b>básico</b>: predominam os íons OH⁻ (pontos escuros).`);
+      } else {
+        ponto(W * 0.62, curva(0.62, luz), 5, "#f5f3ff", "rgba(221,214,254,.6)");
+      }
     }
 
-    pts.sort((a, b) => b[2] - a[2]);                       // de trás para a frente
-    for (const [x, y, , p, spr] of pts) {
-      const tam = (spr.width / 2) * p;
-      ctx.globalAlpha = Math.min(1, 0.55 + 0.45 * (p - 0.85) / 0.3);
-      ctx.drawImage(spr, x - tam / 2, y - tam / 2, tam, tam);
-    }
-    ctx.globalAlpha = 1;
+    // camada da frente
+    camada({ ...base, sobe: sobe * 0.5, A: A * 0.8 * amp, f1: 0.9, f2: 1.9, fase: f * 0.8 + 4 }, "rgba(109,40,217,.80)", "rgba(25,8,60,.95)");
   }
 
   tamanho();
-  // recalcula quando o hero muda de tamanho (girar o celular, fontes carregando…)
   new ResizeObserver(() => { tamanho(); if (PARADO) desenhar(0); }).observe(hero);
-  document.fonts && document.fonts.ready.then(() => { medir(); if (PARADO) desenhar(0); });
-  setTimeout(medir, 1600);                                 // depois da animação de entrada do texto
   if (PARADO) {                                            // sem animação: desenha só uma vez
-    est.fase = 3; est.k = 1; desenhar(0);
+    est.k = 1; desenhar(0);
     ui && ui.addEventListener("input", () => desenhar(0));
     return;
   }
