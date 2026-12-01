@@ -587,3 +587,56 @@ a.card:hover { transform: none; border-color: var(--roxo-2); }
 .sim-controls input[type=range], .wave-ui input[type=range], .sim-controls .check input { accent-color: var(--roxo); }
 .mascote-corpo { animation: none; }
 .site-footer { background: #0a0716; }
+
+/* referências (Audiovisual, ENEM, capa) */
+.refs { margin-top: 40px; padding: 24px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.refs h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.refs p { color: var(--soft); font-size: 15px; overflow-wrap: break-word; }
+.refs p + p { margin-top: 10px; }
+.section-head + .refs { margin-top: 0; }
+
+/* tabela de classificação (pH): cores por categoria e cartões no celular */
+.cls { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.cls.acida  { background: rgba(239, 68, 68, .16);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .45); }
+.cls.neutra { background: rgba(34, 197, 94, .16);  color: #86efac; border: 1px solid rgba(34, 197, 94, .45); }
+.cls.basica { background: rgba(129, 140, 248, .18); color: #c4b5fd; border: 1px solid rgba(129, 140, 248, .5); }
+.class-table td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 600px) {
+  .class-wrap { border: 0; overflow: visible; }
+  .class-table { min-width: 0; }
+  .class-table thead { display: none; }
+  .class-table, .class-table tbody, .class-table tr, .class-table td { display: block; width: 100%; }
+  .class-table tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 10px; background: var(--panel); }
+  .class-table td { border: 0; padding: 4px 0; }
+  .class-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .class-table td:first-child::before { display: none; }
+  .class-table td:first-child { font-size: 16px; }
+}
+
+/* balão da Miku: fundo escuro sólido e texto branco (contraste) */
+.mascote-fala { background: rgba(26, 20, 48, .95); color: #fff; border: 1px solid rgba(196, 181, 253, .35); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.mascote-fala::after { border-left-color: rgba(26, 20, 48, .95); }
+.mascote-fala b { color: #fff; }
+.mascote-nome { color: #c4b5fd; }
+.mascote-fechar { color: #c4b5fd; }
+.mascote-fechar:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* celular pequeno: a Miku vira um avatar redondo no canto, para não tapar botões */
+@media (max-width: 480px) {
+  .mascote { right: 10px; bottom: 10px; }
+  .mascote-corpo {
+    width: 64px; height: 64px; margin: 0; border-radius: 50%; overflow: hidden;
+    background: #1a1430; border: 2px solid var(--roxo-2); filter: none;
+  }
+  .mascote-corpo img { width: 150%; height: 150%; max-width: none; object-fit: cover; object-position: 50% 8%; margin: -4% 0 0 -25%; }
+  .mascote-corpo:hover img { transform: none; }
+  .mascote-fala { max-width: min(230px, calc(100vw - 100px)); font-size: 13px; margin: 0 4px 34px 0; }
+}
+
+/* celular pequeno: a Miku fica na barra do topo, ao lado do menu ☰ (não tapa nada) */
+@media (max-width: 480px) {
+  .mascote { top: 17px; bottom: auto; right: 64px; z-index: 60; }
+  .mascote-corpo { width: 46px; height: 46px; border-width: 2px; }
+  .mascote-fala { position: fixed; top: 76px; right: 12px; margin: 0; max-width: min(260px, calc(100vw - 24px)); border-radius: 16px 4px 16px 16px; }
+  .mascote-fala::after { right: 76px; top: -8px; bottom: auto; border: 8px solid transparent; border-bottom-color: rgba(26, 20, 48, .95); border-top: 0; }
+}

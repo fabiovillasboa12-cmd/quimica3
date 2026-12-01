@@ -311,6 +311,10 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
     i = (i + 1) % dicas.length;
     mostrar("explicando", dicas[i]);
   });
+  // no celular, rolar a página fecha o balão (para não tapar botões)
+  addEventListener("scroll", () => {
+    if (innerWidth <= 480 && !fala.hidden) { fala.hidden = true; img.src = IMG.normal; clearTimeout(timer); }
+  }, { passive: true });
   raiz.querySelector(".mascote-fechar").addEventListener("click", () => {
     fala.hidden = true; img.src = IMG.normal; clearTimeout(timer);
   });
