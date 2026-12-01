@@ -403,7 +403,6 @@ document.querySelectorAll(".acc-btn").forEach(btn => {
 });
 
 /* =========================================================
-   Efeitos: barra de progresso, luz do mouse, gráficos que se
    desenham, botão de voltar ao topo e confete (usado no quiz).
    ========================================================= */
 (function efeitos() {
@@ -437,24 +436,6 @@ document.querySelectorAll(".acc-btn").forEach(btn => {
       hero.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
     });
   }
-
-  // gráficos SVG: as curvas se desenham quando aparecem na tela
-  const desenhar = fig => {
-    fig.querySelectorAll(".line, .arrow").forEach((p, i) => {
-      if (!p.getTotalLength) return;
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = len;
-      p.style.strokeDashoffset = len;
-      p.getBoundingClientRect();
-      p.style.transition = `stroke-dashoffset 1.6s cubic-bezier(.4, 0, .2, 1) ${i * 0.15}s`;
-      p.style.strokeDashoffset = 0;
-      setTimeout(() => { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.transition = ""; }, 1800 + i * 150);
-    });
-  };
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { desenhar(e.target); obs.unobserve(e.target); }
-  }), { threshold: 0.35 });
-  document.querySelectorAll(".chart-fig").forEach(f => obs.observe(f));
 
   // confete: window.confete(elemento) solta pedacinhos coloridos a partir dele
   const cores = ["#a78bfa", "#c4b5fd", "#7c3aed", "#f5f3ff", "#86efac", "#fca5a5"];

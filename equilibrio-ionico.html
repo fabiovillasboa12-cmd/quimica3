@@ -121,24 +121,38 @@
       <div class="content-block reveal">
         <span class="idx">05</span>
         <div>
-          <h3>Escala de pH interativa</h3>
-          <p>Arraste o controle ou escolha uma substância do dia a dia para ver o pH, o pOH e as concentrações de H<sup>+</sup> e OH<sup>−</sup>.</p>
+          <h3>Tubo de ensaio com indicador universal</h3>
+          <p>Escolha uma substância (ou arraste o pH) e veja a cor que o <strong>indicador universal</strong>, uma mistura de indicadores cuja cor muda aos poucos ao longo da escala, ficaria no tubo. Ao lado aparecem o pH, o pOH e as concentrações de H<sup>+</sup> e OH<sup>−</sup>.</p>
           <div class="sim" data-sim="ph">
-            <div class="ph-scale">
-              <div class="ph-bar"><span class="ph-marker"></span></div>
-              <div class="ph-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
-              <div class="ph-labels"><span>← mais ácido</span><span>neutro</span><span>mais básico →</span></div>
+            <div class="ph-lab">
+              <svg class="tubo" viewBox="0 0 140 300" role="img" aria-label="Tubo de ensaio com indicador universal">
+                <defs><clipPath id="tubo-dentro"><path d="M42,30 H98 V236 A28,28 0 0 1 42,236 Z"/></clipPath></defs>
+                <g clip-path="url(#tubo-dentro)">
+                  <rect class="tubo-liquido" x="30" y="92" width="80" height="210"/>
+                  <rect class="tubo-brilho" x="50" y="96" width="8" height="160" rx="4"/>
+                  <circle class="tubo-bolha b1" cx="62" cy="250" r="4"/><circle class="tubo-bolha b2" cx="80" cy="262" r="3"/><circle class="tubo-bolha b3" cx="70" cy="240" r="2.5"/>
+                </g>
+                <path class="tubo-vidro" d="M42,30 H98 V236 A28,28 0 0 1 42,236 Z"/>
+                <rect class="tubo-boca" x="34" y="20" width="72" height="12" rx="5"/>
+              </svg>
+              <div class="regua" aria-hidden="true">
+                <div class="regua-faixa"></div>
+                <div class="regua-num"><span>14</span><span>12</span><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></div>
+                <span class="regua-marca"></span>
+              </div>
+              <div class="ph-info">
+                <span class="ph-cor-nome" data-out="cor">verde · neutro</span>
+                <div class="ph-readout">
+                  <div><span>pH</span><b data-out="ph2">7,0</b></div>
+                  <div><span>pOH</span><b data-out="poh">7,0</b></div>
+                  <div><span>[H<sup>+</sup>] mol/L</span><b data-out="h">1,0 × 10⁻⁷</b></div>
+                  <div><span>[OH<sup>−</sup>] mol/L</span><b data-out="oh">1,0 × 10⁻⁷</b></div>
+                </div>
+                <div class="sim-controls"><div><label>pH <output data-out="ph">7,0</output></label><input type="range" name="ph" min="0" max="14" step="0.1" value="7"></div></div>
+              </div>
             </div>
-            <div class="sim-controls">
-              <div style="grid-column:1/-1"><label>pH <output data-out="ph">7,0</output></label><input type="range" name="ph" min="0" max="14" step="0.1" value="7"></div>
-            </div>
-            <div class="ph-readout">
-              <div><span>pH</span><b data-out="ph2">7,0</b></div>
-              <div><span>pOH</span><b data-out="poh">7,0</b></div>
-              <div><span>[H<sup>+</sup>] mol/L</span><b data-out="h">1,0 × 10⁻⁷</b></div>
-              <div><span>[OH<sup>−</sup>] mol/L</span><b data-out="oh">1,0 × 10⁻⁷</b></div>
-            </div>
-            <div class="lc-buttons" data-substancias></div>
+            <p class="subst-titulo">Coloque no tubo:</p>
+            <div class="subst-grid" data-substancias></div>
             <div class="lc-result" data-out="desc">Solução neutra, como a água pura.</div>
           </div>
           <p class="note">Valores de pH das substâncias: tabela do livro (fontes: <em>CRC Handbook of Chemistry and Physics</em> e Ebbing &amp; Gammon, <em>General Chemistry</em>).</p>
@@ -151,25 +165,29 @@
         <div>
           <h3>Classificando substâncias do cotidiano</h3>
           <p>Com a escala de pH, dá para classificar o que usamos todo dia, de alimentos a produtos de limpeza e cosméticos. Na prática, <strong>ácida</strong> quer dizer que há mais H<sup>+</sup> do que OH<sup>−</sup> na solução; <strong>básica</strong>, que há mais OH<sup>−</sup>; <strong>neutra</strong>, que as duas quantidades são iguais.</p>
-          <div class="table-wrap class-wrap">
-            <table class="table class-table">
-              <thead><tr><th>Substância</th><th>pH aproximado</th><th>Classificação</th><th>O que significa</th></tr></thead>
-              <tbody>
-                <tr><td data-label="Substância">Suco gástrico</td><td data-label="pH">1,6 a 1,8</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">Contém ácido clorídrico (HCl); o pH baixo é ideal para a digestão das proteínas.</td></tr>
-                <tr><td data-label="Substância">Suco de limão</td><td data-label="pH">2,2 a 2,4</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">Muito H<sup>+</sup> em solução: daí o sabor azedo.</td></tr>
-                <tr><td data-label="Substância">Vinagre</td><td data-label="pH">2,6 a 3,0</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">É uma solução de ácido acético, que libera H<sup>+</sup> na água.</td></tr>
-                <tr><td data-label="Substância">Xampu (cosmético)</td><td data-label="pH">cerca de 4 a 5</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">Feito com pH próximo ao do cabelo para não danificar os fios.</td></tr>
-                <tr><td data-label="Substância">Cremes e loções para a pele (cosmético)</td><td data-label="pH">cerca de 4,5</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">O pH é ajustado para combinar com o da pele.</td></tr>
-                <tr><td data-label="Substância">Sabonete íntimo (cosmético)</td><td data-label="pH">abaixo de 4,5</td><td data-label="Classificação"><span class="cls acida">ácida</span></td><td data-label="Significado">O meio ácido dá ação bactericida.</td></tr>
-                <tr><td data-label="Substância">Leite de vaca</td><td data-label="pH">6,3 a 6,6</td><td data-label="Classificação"><span class="cls acida">levemente ácida</span></td><td data-label="Significado">Pouco mais H<sup>+</sup> que OH<sup>−</sup>: quase neutro.</td></tr>
-                <tr><td data-label="Substância">Água pura</td><td data-label="pH">7</td><td data-label="Classificação"><span class="cls neutra">neutra</span></td><td data-label="Significado">[H<sup>+</sup>] = [OH<sup>−</sup>] = 10<sup>−7</sup> mol/L (a 25 °C).</td></tr>
-                <tr><td data-label="Substância">Maquiagem para os olhos (cosmético)</td><td data-label="pH">cerca de 7,5</td><td data-label="Classificação"><span class="cls basica">levemente básica</span></td><td data-label="Significado">Feita com o pH da lágrima, para não irritar os olhos.</td></tr>
-                <tr><td data-label="Substância">Bicarbonato de sódio (solução)</td><td data-label="pH">acima de 7</td><td data-label="Classificação"><span class="cls basica">básica</span></td><td data-label="Significado">O íon bicarbonato reage com a água e forma OH<sup>−</sup>; por isso é usado como antiácido.</td></tr>
-                <tr><td data-label="Substância">Creme dental</td><td data-label="pH">9,8 a 9,9</td><td data-label="Classificação"><span class="cls basica">básica</span></td><td data-label="Significado">Em meio menos ácido, o esmalte dos dentes sofre menos ataque.</td></tr>
-                <tr><td data-label="Substância">Leite de magnésia</td><td data-label="pH">10,5 a 10,6</td><td data-label="Classificação"><span class="cls basica">básica</span></td><td data-label="Significado">O Mg(OH)<sub>2</sub> neutraliza o excesso de HCl do estômago (antiácido).</td></tr>
-                <tr><td data-label="Substância">Limpador com amoníaco (limpeza)</td><td data-label="pH">11,8 a 12,4</td><td data-label="Classificação"><span class="cls basica">muito básica</span></td><td data-label="Significado">Grande excesso de OH<sup>−</sup>; é preciso cuidado ao manusear.</td></tr>
-              </tbody>
-            </table>
+          <div class="quadro-ph">
+              <div class="coluna acida">
+                <h4>Ácidas <small>pH menor que 7 · mais H<sup>+</sup></small></h4>
+                <div class="ficha"><div class="ficha-topo"><strong>Suco gástrico</strong><span class="ficha-ph">pH 1,6–1,8</span></div><div class="ficha-escala"><span style="left:11.4%;width:1.6%"></span></div><p>Contém ácido clorídrico (HCl); o pH baixo é ideal para a digestão das proteínas.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Suco de limão</strong><span class="ficha-ph">pH 2,2–2,4</span></div><div class="ficha-escala"><span style="left:15.7%;width:1.6%"></span></div><p>Muito H<sup>+</sup> em solução: daí o sabor azedo.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Vinagre</strong><span class="ficha-ph">pH 2,6–3,0</span></div><div class="ficha-escala"><span style="left:18.6%;width:2.9%"></span></div><p>É uma solução de ácido acético, que libera H<sup>+</sup> na água.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Sabonete íntimo <small>(cosmético)</small></strong><span class="ficha-ph">pH abaixo de 4,5</span></div><p>O meio ácido dá ação bactericida.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Xampu <small>(cosmético)</small></strong><span class="ficha-ph">pH cerca de 4 a 5</span></div><div class="ficha-escala"><span style="left:28.6%;width:7.1%"></span></div><p>Feito com pH próximo ao do cabelo para não danificar os fios.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Cremes e loções para a pele <small>(cosmético)</small></strong><span class="ficha-ph">pH cerca de 4,5</span></div><div class="ficha-escala"><span style="left:31.4%;width:1.6%"></span></div><p>O pH é ajustado para combinar com o da pele.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Leite de vaca</strong><span class="ficha-ph">pH 6,3–6,6</span></div><div class="ficha-escala"><span style="left:45.0%;width:2.1%"></span></div><p>Levemente ácido: pouco mais H<sup>+</sup> que OH<sup>−</sup>, quase neutro.</p></div>
+              </div>
+              <div class="coluna neutra">
+                <h4>Neutras <small>pH = 7</small></h4>
+                <div class="ficha"><div class="ficha-topo"><strong>Água pura</strong><span class="ficha-ph">pH 7</span></div><div class="ficha-escala"><span style="left:49.6%;width:1.6%"></span></div><p>[H<sup>+</sup>] = [OH<sup>−</sup>] = 10<sup>−7</sup> mol/L (a 25 °C).</p></div>
+              </div>
+              <div class="coluna basica">
+                <h4>Básicas <small>pH maior que 7 · mais OH<sup>−</sup></small></h4>
+                <div class="ficha"><div class="ficha-topo"><strong>Maquiagem para os olhos <small>(cosmético)</small></strong><span class="ficha-ph">pH cerca de 7,5</span></div><div class="ficha-escala"><span style="left:52.9%;width:1.6%"></span></div><p>Levemente básica: feita com o pH da lágrima, para não irritar os olhos.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Bicarbonato de sódio <small>(solução)</small></strong><span class="ficha-ph">pH acima de 7</span></div><p>O íon bicarbonato reage com a água e forma OH<sup>−</sup>; por isso é usado como antiácido.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Creme dental</strong><span class="ficha-ph">pH 9,8–9,9</span></div><div class="ficha-escala"><span style="left:70.0%;width:1.6%"></span></div><p>Em meio menos ácido, o esmalte dos dentes sofre menos ataque.</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Leite de magnésia</strong><span class="ficha-ph">pH 10,5–10,6</span></div><div class="ficha-escala"><span style="left:75.0%;width:1.6%"></span></div><p>O Mg(OH)<sub>2</sub> neutraliza o excesso de HCl do estômago (antiácido).</p></div>
+                <div class="ficha"><div class="ficha-topo"><strong>Limpador com amoníaco <small>(limpeza)</small></strong><span class="ficha-ph">pH 11,8–12,4</span></div><div class="ficha-escala"><span style="left:84.3%;width:4.3%"></span></div><p>Muito básico: grande excesso de OH<sup>−</sup>; é preciso cuidado ao manusear.</p></div>
+              </div>
           </div>
           <p class="note">Valores aproximados; variam conforme a marca e a concentração. Fontes: tabela de pH do Feltre (cap. 7); xampu também no Feltre; cosméticos e bicarbonato no Ser Protagonista; creme dental e esmalte dos dentes na Martha Reis.</p>
         </div>

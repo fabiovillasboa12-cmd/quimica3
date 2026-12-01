@@ -80,6 +80,14 @@
             </svg>
             <figcaption>Reação exotérmica: os produtos têm menos energia que os reagentes. A linha tracejada mostra o caminho com catalisador. A "montanha" fica mais baixa, mas o ΔH não muda.</figcaption>
           </figure>
+          <div class="montanha" data-montanha>
+            <div class="montanha-ctrl">
+              <div><label>Energia da molécula <output>média</output></label><input type="range" name="energia" min="20" max="200" value="120" aria-label="Energia da molécula"></div>
+              <label class="check"><input type="checkbox" name="cat-m"> Com catalisador</label>
+              <button class="btn small" type="button" data-acao="lancar">Lançar molécula ▶</button>
+            </div>
+            <p class="montanha-status">Escolha a energia e lance a molécula: ela só vira produto se passar por cima da "montanha".</p>
+          </div>
         </div>
       </div>
 
@@ -168,6 +176,11 @@
               <span><b data-out="rapidez">0</b>reações nos últimos 5 s</span>
               <span><b data-out="total">0</b>reações no total</span>
               <span><b data-out="restantes">0</b>moléculas de A restantes</span>
+            </div>
+            <div class="hist-box">
+              <div class="hist-topo"><span>Energia de cada choque entre A e B (últimos 6 s)</span><span><b data-out="pct">0%</b> passaram da E<sub>a</sub></span></div>
+              <canvas class="hist-energia" aria-label="Histograma da energia dos choques: barras roxas passaram da energia de ativação"></canvas>
+              <div class="legend hist-leg"><span><i class="dot-cinza"></i>choque sem energia suficiente (quica)</span><span><i class="dot-roxo"></i>choque efetivo (reage)</span></div>
             </div>
           </div>
           <p class="note">Repare que, com o tempo, a rapidez diminui: os reagentes vão acabando. Com temperatura baixa e sem catalisador, quase nenhum choque é efetivo.</p>

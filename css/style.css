@@ -720,3 +720,161 @@ a.card:hover, .grid > .card:hover { transform: translateY(-4px); border-color: r
   .btn::after, .hero::before, .progresso { display: none; }
   .hero h1 .accent { color: var(--roxo-2); background: none; }
 }
+
+/* =========================================================
+   ELEMENTOS PRÓPRIOS DO GRUPO (simuladores e visuais)
+   ========================================================= */
+
+/* legendas */
+.legend .dot-a { background: #ede9fe; }
+.legend .dot-b { background: #8b5cf6; }
+.legend .dot-p { background: transparent; border: 1.5px solid #c4b5fd; }
+.legend .dot-r { background: #e9e5ff; }
+.legend .dot-pp { background: #7c3aed; border: 1.5px solid #c4b5fd; }
+.legend .dot-cinza { background: rgba(196, 181, 253, .35); border-radius: 2px; }
+.legend .dot-roxo { background: #8b5cf6; border-radius: 2px; }
+
+/* simulador de colisões: histograma de energia */
+.hist-box { margin: 0 22px 22px; padding: 14px 16px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14, 10, 28, .6); }
+.hist-topo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.hist-topo b { color: #fff; font-size: 18px; }
+.sim .hist-energia { display: block; width: 100%; height: 150px; margin-top: 8px; background: transparent; border: 0; }
+.hist-leg { padding: 6px 0 0; }
+
+/* a "montanha" da energia de ativação */
+.montanha { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.montanha-ctrl { display: grid; grid-template-columns: minmax(200px, 1fr) auto auto; gap: 14px 22px; align-items: end; }
+.montanha-ctrl label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.montanha-ctrl label output { color: #fff; }
+.montanha-ctrl input[type=range] { width: 100%; accent-color: var(--roxo); }
+.montanha-ctrl .check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 15px; color: #fff; margin: 0 0 4px; cursor: pointer; }
+.montanha-ctrl .check input { width: 18px; height: 18px; accent-color: var(--roxo); }
+.montanha-status { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.montanha-status b { color: #fff; }
+.montanha-bola { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(196, 181, 253, .9)); }
+.montanha-bola.passou { fill: #8b5cf6; stroke: #f5f3ff; }
+@media (max-width: 640px) { .montanha-ctrl { grid-template-columns: 1fr; } }
+
+/* simulador de equilíbrio por partículas */
+.eq-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.eq-col { padding: 16px 18px 6px; min-width: 0; }
+.eq-col + .eq-col { border-left: 1px solid var(--line); }
+.eq-rot { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--roxo-2); margin-bottom: 8px; }
+.sim .eq-caixa, .sim .eq-grafico { display: block; width: 100%; height: 240px; border: 1px solid var(--line); border-radius: var(--radius); background: #0a0716; }
+.eq-col .legend { padding: 10px 0 4px; }
+.eq-medidores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.eq-medidores div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14, 10, 28, .6); }
+.eq-medidores span { display: block; font-size: 12px; color: var(--muted); }
+.eq-medidores b { font-size: 26px; font-weight: 800; color: #fff; margin-right: 6px; }
+.eq-medidores small { color: var(--muted); }
+@media (max-width: 760px) { .eq-grid { grid-template-columns: 1fr; } .eq-col + .eq-col { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Le Chatelier: gangorra */
+.gangorra-wrap { padding: 18px 16px 0; }
+.gangorra { display: block; width: 100%; max-width: 460px; margin: 0 auto; overflow: visible; }
+.gangorra .viga { transform-box: view-box; transform-origin: 220px 141px; transition: transform .9s cubic-bezier(.3, 1.6, .5, 1); }
+.gangorra .viga.balanca { animation: balancaG 1.2s ease-in-out; }
+@keyframes balancaG { 25% { transform: rotate(4deg); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(1.5deg); } }
+.g-barra { fill: #a78bfa; }
+.g-base { fill: #4c1d95; stroke: #a78bfa; stroke-width: 2; }
+.g-chao { stroke: rgba(196, 181, 253, .4); stroke-width: 2; }
+.g-prato line { stroke: #a78bfa; stroke-width: 3; }
+.g-prato rect { fill: rgba(14, 10, 28, .9); stroke: rgba(196, 181, 253, .45); stroke-width: 2; transition: fill .4s, stroke .4s; }
+.g-prato text { fill: #fff; font-family: var(--font-sans); font-size: 19px; font-weight: 700; }
+.g-prato.win rect { fill: rgba(139, 92, 246, .35); stroke: #c4b5fd; }
+.g-rot { fill: var(--muted); font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+/* pH: tubo de ensaio + régua vertical */
+.ph-lab { display: grid; grid-template-columns: 140px 74px 1fr; gap: 18px; align-items: center; padding: 22px; }
+.tubo { width: 140px; height: 300px; display: block; }
+.tubo-liquido { fill: rgb(56, 168, 82); transition: fill .6s ease; }
+.tubo-brilho { fill: rgba(255, 255, 255, .22); }
+.tubo-vidro { fill: none; stroke: #e9e5ff; stroke-width: 3; }
+.tubo-boca { fill: #1a1430; stroke: #e9e5ff; stroke-width: 3; }
+.tubo-bolha { fill: rgba(255, 255, 255, .55); animation: subirBolha 3s ease-in infinite; }
+.tubo-bolha.b2 { animation-delay: 1s; }
+.tubo-bolha.b3 { animation-delay: 2s; }
+@keyframes subirBolha { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-140px); opacity: 0; } }
+.regua { position: relative; height: 260px; display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.regua-faixa { border-radius: 999px; border: 1px solid var(--line-strong);
+  background: linear-gradient(to top, rgb(214,40,40), rgb(242,101,34) 21%, rgb(250,190,50) 36%, rgb(196,210,60) 43%, rgb(56,168,82) 50%, rgb(32,150,160) 61%, rgb(52,96,200) 71%, rgb(102,60,190) 86%, rgb(120,40,150)); }
+.regua-num { display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.regua-marca { position: absolute; left: -6px; bottom: 50%; width: 30px; height: 4px; margin-bottom: -2px; border-radius: 2px; background: #fff;
+  box-shadow: 0 0 0 2px #0e0a1c, 0 0 10px rgba(255, 255, 255, .8); transition: bottom .4s ease; }
+.ph-info { min-width: 0; }
+.ph-cor-nome { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 13px; font-weight: 600; color: #fff; }
+.ph-info .ph-readout { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ph-info .sim-controls { padding: 16px 0 0; }
+.subst-titulo { padding: 0 22px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.subst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 10px 22px 16px; }
+.subst-grid button { display: grid; grid-template-columns: 14px 1fr; gap: 2px 8px; align-items: center; text-align: left; padding: 9px 11px;
+  border-radius: var(--radius); border: 1px solid var(--line); background: rgba(14, 10, 28, .6); color: #fff; font-family: var(--font-sans); font-size: 13.5px; cursor: pointer; transition: border-color .25s, background .25s; }
+.subst-grid button i { width: 14px; height: 14px; border-radius: 50%; grid-row: span 2; }
+.subst-grid button small { grid-column: 2; color: var(--muted); font-size: 11.5px; }
+.subst-grid button:hover { border-color: var(--roxo-2); }
+.subst-grid button.active { border-color: #fff; background: rgba(139, 92, 246, .25); }
+@media (max-width: 640px) {
+  .ph-lab { grid-template-columns: 110px 64px; padding: 16px; }
+  .ph-info { grid-column: 1 / -1; }
+  .tubo { width: 110px; height: 236px; }
+  .regua { height: 210px; }
+}
+
+/* quadro ácidas / neutras / básicas */
+.quadro-ph { display: grid; grid-template-columns: 1.25fr .8fr 1.25fr; gap: 14px; margin-top: 22px; }
+.coluna { padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); border-top-width: 4px; background: var(--panel); }
+.coluna h4 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.coluna h4 small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.coluna.acida { border-top-color: #ef4444; }
+.coluna.acida h4 { color: #fca5a5; }
+.coluna.neutra { border-top-color: #22c55e; }
+.coluna.neutra h4 { color: #86efac; }
+.coluna.basica { border-top-color: #818cf8; }
+.coluna.basica h4 { color: #c4b5fd; }
+.ficha { padding: 11px 12px; border-radius: 8px; background: rgba(14, 10, 28, .7); border: 1px solid var(--line); transition: transform .25s, border-color .25s; }
+.ficha + .ficha { margin-top: 8px; }
+.ficha:hover { transform: translateX(4px); border-color: var(--line-strong); }
+.ficha-topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.ficha-topo strong { font-size: 14.5px; }
+.ficha-topo strong small { color: var(--muted); font-weight: 500; }
+.ficha-ph { flex: none; font-size: 12px; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.ficha p { margin-top: 6px; font-size: 13.5px; color: var(--soft); }
+.ficha-escala { position: relative; height: 6px; margin-top: 8px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(239,68,68,.45), rgba(34,197,94,.45) 50%, rgba(129,140,248,.5)); }
+.ficha-escala span { position: absolute; top: -3px; height: 12px; min-width: 6px; border-radius: 6px; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.7); }
+@media (max-width: 900px) { .quadro-ph { grid-template-columns: 1fr; } }
+
+/* simulado do ENEM: uma questão por vez + carimbo */
+.quiz { display: none; position: relative; overflow: hidden; }
+.quiz.ativa { display: block; animation: entrarQuestao .45s ease both; }
+@keyframes entrarQuestao { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.quiz-contador { font-weight: 700; color: var(--roxo-2); }
+.quiz-placar { flex-wrap: wrap; }
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -12px 0 22px; }
+.quiz-nav .btn:disabled { opacity: .35; pointer-events: none; }
+.quiz-dots { display: flex; gap: 10px; }
+.quiz-dots button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; cursor: pointer; padding: 0; transition: transform .2s, background .2s; }
+.quiz-dots button.on { transform: scale(1.3); border-color: #fff; }
+.quiz-dots button.ok { background: #22c55e; border-color: #22c55e; }
+.quiz-dots button.erro { background: #ef4444; border-color: #ef4444; }
+.quiz-alts button.selecionada { border-color: var(--roxo-2); background: rgba(139, 92, 246, .22); }
+.quiz-alts button.selecionada b { background: var(--roxo); border-color: var(--roxo); color: #fff; }
+.quiz-conferir { margin-top: 16px; }
+.quiz-conferir:disabled { opacity: .4; pointer-events: none; }
+.quiz.respondida .quiz-conferir { display: none; }
+.carimbo { position: absolute; top: 22px; right: 22px; padding: 6px 16px; border: 4px solid; border-radius: 10px; font-weight: 900; font-size: 26px; letter-spacing: .08em;
+  transform: rotate(-12deg) scale(2.2); opacity: 0; pointer-events: none; }
+.carimbo.mostra { animation: carimbar .45s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.carimbo.c-ok { color: #86efac; border-color: #22c55e; background: rgba(34, 197, 94, .12); }
+.carimbo.c-erro { color: #fca5a5; border-color: #ef4444; background: rgba(239, 68, 68, .12); }
+@keyframes carimbar { to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+@media (max-width: 480px) {
+  .carimbo { font-size: 18px; top: 14px; right: 12px; }
+  .quiz-nav .btn { padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tubo-bolha, .quiz.ativa, .gangorra .viga.balanca { animation: none; }
+  .carimbo.mostra { animation: none; transform: rotate(-12deg); opacity: 1; }
+  .gangorra .viga, .tubo-liquido, .regua-marca { transition: none; }
+}

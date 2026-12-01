@@ -57,41 +57,29 @@
           <h3>O estado de equilíbrio químico</h3>
           <p>No início, só há reagentes, então a reação direta é rápida e a inversa não acontece. Com o tempo, os reagentes são consumidos e a velocidade direta (v<sub>1</sub>) <strong>diminui</strong>. Ao mesmo tempo, os produtos se acumulam e a velocidade inversa (v<sub>2</sub>) <strong>aumenta</strong>. Em certo momento, as duas se igualam:</p>
           <div class="definition"><b>Equilíbrio químico</b> é o estado em que as velocidades das reações direta e inversa se igualam (v<sub>1</sub> = v<sub>2</sub>). A partir daí, as concentrações de reagentes e produtos ficam constantes.</div>
-          <div class="grid cols-2">
-            <figure class="chart-fig">
-              <svg class="chart" viewBox="0 0 400 300" role="img" aria-labelledby="g2t">
-                <title id="g2t">Concentrações de reagentes e produtos ao longo do tempo até o equilíbrio</title>
-                <line class="axis" x1="50" y1="20" x2="50" y2="250"/>
-                <line class="axis" x1="50" y1="250" x2="385" y2="250"/>
-                <line class="guide" x1="245" y1="20" x2="245" y2="250"/>
-                <path class="line c-cyan" d="M52,40 C90,120 140,175 200,192 C225,198 240,199 250,199 L380,199"/>
-                <path class="line c-gold" d="M52,248 C90,168 140,113 200,96 C225,90 240,89 250,89 L380,89"/>
-                <text x="16" y="135" transform="rotate(-90 16 135)" text-anchor="middle">Concentração (mol/L)</text>
-                <text x="218" y="280" text-anchor="middle">Tempo</text>
-                <text x="250" y="36" class="t-white">equilíbrio</text>
-                <text x="300" y="80" class="t-gold">Produtos</text>
-                <text x="300" y="190" class="t-cyan">Reagentes</text>
-              </svg>
-              <figcaption>Concentrações × tempo: a partir do equilíbrio, as curvas formam patamares (ficam constantes), mas não precisam ser iguais.</figcaption>
-            </figure>
-            <figure class="chart-fig">
-              <svg class="chart" viewBox="0 0 400 300" role="img" aria-labelledby="g3t">
-                <title id="g3t">Velocidades das reações direta e inversa ao longo do tempo</title>
-                <line class="axis" x1="50" y1="20" x2="50" y2="250"/>
-                <line class="axis" x1="50" y1="250" x2="385" y2="250"/>
-                <line class="guide" x1="245" y1="20" x2="245" y2="250"/>
-                <path class="line c-cyan" d="M52,40 C110,120 170,150 245,150 L380,150"/>
-                <path class="line c-gold" d="M52,248 C110,180 170,152 245,150"/>
-                <text x="16" y="135" transform="rotate(-90 16 135)" text-anchor="middle">Velocidade</text>
-                <text x="218" y="280" text-anchor="middle">Tempo</text>
-                <text x="250" y="36" class="t-white">equilíbrio</text>
-                <text x="80" y="60" class="t-cyan">v₁ (direta)</text>
-                <text x="120" y="230" class="t-gold">v₂ (inversa)</text>
-                <text x="290" y="138" class="t-white">v₁ = v₂</text>
-              </svg>
-              <figcaption>Velocidades × tempo: a direta cai, a inversa sobe, e as duas se encontram no equilíbrio.</figcaption>
-            </figure>
+          <div class="sim eq-sim" data-sim="equilibrio">
+            <div class="eq-grid">
+              <div class="eq-col">
+                <span class="eq-rot">Dentro do recipiente</span>
+                <canvas class="eq-caixa" aria-label="Moléculas reagindo nos dois sentidos dentro de um recipiente fechado"></canvas>
+                <div class="legend"><span><i class="dot-r"></i>CO + NO<sub>2</sub> (reagentes)</span><span><i class="dot-pp"></i>CO<sub>2</sub> + NO (produtos)</span></div>
+              </div>
+              <div class="eq-col">
+                <span class="eq-rot">Gráfico sendo construído ao vivo</span>
+                <canvas class="eq-grafico" aria-label="Gráfico de quantidade de reagentes e produtos ao longo do tempo"></canvas>
+                <div class="eq-medidores">
+                  <div><span>v<sub>1</sub> · direta</span><b data-out="v1">0</b><small>reações/s</small></div>
+                  <div><span>v<sub>2</sub> · inversa</span><b data-out="v2">0</b><small>reações/s</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="lc-result" data-out="status">Começando: só há reagentes no recipiente.</div>
+            <div class="lc-buttons">
+              <button type="button" data-acao="recomecar">↺ Recomeçar</button>
+              <button type="button" data-acao="reagente">+ Adicionar reagente</button>
+            </div>
           </div>
+          <p class="note">Modelo simplificado: a cada instante, cada molécula de reagente tem uma chance de virar produto, e cada produto tem uma chance de voltar a ser reagente. Em sistema fechado, a quantidade de reagentes cai, a de produtos sobe, e as duas param de mudar quando v<sub>1</sub> = v<sub>2</sub>, como no exemplo CO + NO<sub>2</sub> do Feltre.</p>
           <p style="margin-top:24px">Entre as moléculas, as reações <strong>continuam acontecendo</strong>: se 10 moléculas de reagente são consumidas, outras 10 são refeitas no mesmo instante. Por isso o equilíbrio é <strong>dinâmico</strong>, e não estático. Toda reação reversível em sistema fechado chega ao equilíbrio e nunca é completa: sempre sobra um pouco de reagente.</p>
         </div>
       </div>
@@ -141,10 +129,18 @@
           <h3>Simulador: teste o Princípio de Le Chatelier</h3>
           <p>A síntese da amônia (processo Haber-Bosch) é a base da produção de adubos no mundo todo. A reação direta é <strong>exotérmica</strong> (ΔH &lt; 0). Escolha uma perturbação e veja para onde o equilíbrio se desloca:</p>
           <div class="sim" data-sim="lechatelier">
-            <div class="lc-eq">
-              <span class="lc-side" data-lado="esq">N<sub>2</sub>(g) + 3 H<sub>2</sub>(g)</span>
-              <span class="lc-arrows"><span data-seta="dir">⟶</span><span data-seta="esq">⟵</span></span>
-              <span class="lc-side" data-lado="dir">2 NH<sub>3</sub>(g)</span>
+            <div class="gangorra-wrap">
+              <svg class="gangorra" viewBox="0 0 440 214" role="img" aria-label="Gangorra do equilíbrio: inclina para o lado que o equilíbrio favorece">
+                <text class="g-rot" x="95" y="30" text-anchor="middle">reagentes</text>
+                <text class="g-rot" x="345" y="30" text-anchor="middle">produto</text>
+                <polygon class="g-base" points="220,146 194,200 246,200"/>
+                <line class="g-chao" x1="140" y1="201" x2="300" y2="201"/>
+                <g class="viga">
+                  <rect class="g-barra" x="28" y="136" width="384" height="10" rx="5"/>
+                  <g class="g-prato" data-lado="esq"><line x1="95" y1="136" x2="95" y2="114"/><rect x="22" y="62" width="146" height="52" rx="12"/><text x="95" y="95" text-anchor="middle">N₂ + 3 H₂</text></g>
+                  <g class="g-prato" data-lado="dir"><line x1="345" y1="136" x2="345" y2="114"/><rect x="272" y="62" width="146" height="52" rx="12"/><text x="345" y="95" text-anchor="middle">2 NH₃</text></g>
+                </g>
+              </svg>
             </div>
             <div class="lc-buttons">
               <button data-caso="addN2">+ N₂</button>
