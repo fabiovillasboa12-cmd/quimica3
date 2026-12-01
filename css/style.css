@@ -640,3 +640,83 @@ a.card:hover { transform: none; border-color: var(--roxo-2); }
   .mascote-fala { position: fixed; top: 76px; right: 12px; margin: 0; max-width: min(260px, calc(100vw - 24px)); border-radius: 16px 4px 16px 16px; }
   .mascote-fala::after { right: 76px; top: -8px; bottom: auto; border: 8px solid transparent; border-bottom-color: rgba(26, 20, 48, .95); border-top: 0; }
 }
+
+/* =========================================================
+   ANIMAÇÕES E EFEITOS
+   (tudo desliga para quem ativou "reduzir movimento" no sistema)
+   ========================================================= */
+
+/* barra de progresso da leitura */
+.progresso { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 70; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #7c3aed, #c4b5fd); }
+
+/* conteúdo aparece ao rolar, cartões em sequência */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.visible { opacity: 1; transform: none; }
+.grid > .reveal:nth-child(2), .members > .reveal:nth-child(2) { transition-delay: .08s; }
+.grid > .reveal:nth-child(3), .members > .reveal:nth-child(3) { transition-delay: .16s; }
+.grid > .reveal:nth-child(4), .members > .reveal:nth-child(4) { transition-delay: .24s; }
+.grid > .reveal:nth-child(5), .members > .reveal:nth-child(5) { transition-delay: .32s; }
+.grid > .reveal:nth-child(6), .members > .reveal:nth-child(6) { transition-delay: .40s; }
+
+/* entrada do topo: cada parte sobe em sequência */
+.frame > * { animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; }
+.frame > .eyebrow { animation-delay: .05s; }
+.frame > h1 { animation-delay: .15s; }
+.frame > .lead { animation-delay: .3s; }
+.frame > .hero-actions { animation-delay: .45s; }
+.frame > .wave-ui { animation-delay: .6s; }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* brilho na palavra roxa do título */
+.hero h1 .accent {
+  background: linear-gradient(90deg, #a78bfa 0%, #ede9fe 50%, #a78bfa 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brilhoRoxo 5s linear infinite;
+}
+@keyframes brilhoRoxo { to { background-position: -200% 0; } }
+
+/* luz suave que segue o mouse no topo */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(460px circle at var(--mx, 25%) var(--my, 35%), rgba(139, 92, 246, .16), transparent 65%);
+}
+
+/* cartões e botões */
+.card { transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+a.card:hover, .grid > .card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, .55); box-shadow: 0 14px 34px rgba(124, 58, 237, .18); }
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); transition: left .6s ease;
+}
+.btn:hover::after { left: 120%; }
+.member .photo { transition: transform .35s ease, box-shadow .35s ease; }
+.member:hover .photo { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(139, 92, 246, .18); }
+
+/* botão voltar ao topo (à esquerda, longe da Miku) */
+.topo-btn {
+  position: fixed; left: 18px; bottom: 18px; z-index: 44; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--roxo); color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s, background .3s;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+}
+.topo-btn.on { opacity: 1; transform: none; pointer-events: auto; }
+.topo-btn:hover { background: var(--roxo-2); }
+
+/* quiz: tremida no erro, confete no acerto */
+.quiz-alts button.errada { animation: tremer .45s ease; }
+@keyframes tremer { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.confete { position: fixed; width: 8px; height: 12px; border-radius: 2px; z-index: 80; pointer-events: none;
+  animation: cair 1.1s cubic-bezier(.2, .6, .4, 1) forwards; }
+@keyframes cair { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+/* Miku volta a flutuar no computador */
+@media (min-width: 481px) { .mascote-corpo { animation: flutuar 4.5s ease-in-out infinite; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .frame > *, .hero h1 .accent, .mascote-corpo, .quiz-alts button.errada, .confete { animation: none !important; }
+  .btn::after, .hero::before, .progresso { display: none; }
+  .hero h1 .accent { color: var(--roxo-2); background: none; }
+}

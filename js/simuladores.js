@@ -213,7 +213,7 @@ document.querySelectorAll('[data-sim="ph"]').forEach(root => {
       const ok = b.dataset.alt === certa;
       if (!ok) b.classList.add("errada");
       fechar();
-      if (ok) { acertos++; veredito.innerHTML = "✔ <b>Acertou!</b>"; window.miku?.("feliz", "Isso aí! Acertou! 🎉"); }
+      if (ok) { acertos++; window.confete?.(b); veredito.innerHTML = "✔ <b>Acertou!</b>"; window.miku?.("feliz", "Isso aí! Acertou! 🎉"); }
       else { veredito.innerHTML = `✘ <b>Errou.</b> Você marcou ${b.dataset.alt}, a certa é ${certa}.`; window.miku?.("brava", "Errou… mas lê a resolução que faz sentido, prometo."); }
       placar.textContent = acertos;
       terminou();

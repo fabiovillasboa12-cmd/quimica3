@@ -369,14 +369,28 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
   onScroll();
 })();
 
-/* ---------- Aparecer ao rolar ---------- */
-const io = new IntersectionObserver(
-  entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-  }),
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+/* ---------- Aparecer ao rolar ----------
+   Dois jeitos ao mesmo tempo, para nada ficar invisível:
+   o IntersectionObserver e uma conferência a cada rolagem
+   (tudo o que já está na tela ou acima dela aparece).            */
+(function aparecer() {
+  const pendentes = new Set(document.querySelectorAll(".reveal"));
+  const mostrar = el => { el.classList.add("visible"); pendentes.delete(el); };
+  const conferir = () => {
+    for (const el of pendentes) if (el.getBoundingClientRect().top < innerHeight * 0.92) mostrar(el);
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { mostrar(e.target); io.unobserve(e.target); }
+    }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    pendentes.forEach(el => io.observe(el));
+  }
+  addEventListener("scroll", conferir, { passive: true });
+  addEventListener("resize", conferir);
+  addEventListener("load", conferir);
+  conferir();
+  setTimeout(conferir, 600);
+})();
 
 /* ---------- Acordeão ---------- */
 document.querySelectorAll(".acc-btn").forEach(btn => {
@@ -387,3 +401,76 @@ document.querySelectorAll(".acc-btn").forEach(btn => {
     btn.setAttribute("aria-expanded", aberto);
   });
 });
+
+/* =========================================================
+   Efeitos: barra de progresso, luz do mouse, gráficos que se
+   desenham, botão de voltar ao topo e confete (usado no quiz).
+   ========================================================= */
+(function efeitos() {
+  // barra de progresso + botão de voltar ao topo
+  const barra = document.createElement("div");
+  barra.className = "progresso";
+  barra.setAttribute("aria-hidden", "true");
+  const topo = document.createElement("button");
+  topo.className = "topo-btn";
+  topo.type = "button";
+  topo.setAttribute("aria-label", "Voltar ao topo");
+  topo.textContent = "↑";
+  document.body.append(barra, topo);
+  topo.addEventListener("click", () => scrollTo({ top: 0, behavior: PARADO ? "auto" : "smooth" }));
+  const aoRolar = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    barra.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max) : 0);
+    topo.classList.toggle("on", scrollY > innerHeight * 0.8);
+  };
+  addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  if (PARADO) { window.confete = () => {}; return; }
+
+  // luz que segue o mouse no topo (só com mouse)
+  const hero = document.querySelector(".hero");
+  if (hero && matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      hero.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  }
+
+  // gráficos SVG: as curvas se desenham quando aparecem na tela
+  const desenhar = fig => {
+    fig.querySelectorAll(".line, .arrow").forEach((p, i) => {
+      if (!p.getTotalLength) return;
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = `stroke-dashoffset 1.6s cubic-bezier(.4, 0, .2, 1) ${i * 0.15}s`;
+      p.style.strokeDashoffset = 0;
+      setTimeout(() => { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.transition = ""; }, 1800 + i * 150);
+    });
+  };
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { desenhar(e.target); obs.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll(".chart-fig").forEach(f => obs.observe(f));
+
+  // confete: window.confete(elemento) solta pedacinhos coloridos a partir dele
+  const cores = ["#a78bfa", "#c4b5fd", "#7c3aed", "#f5f3ff", "#86efac", "#fca5a5"];
+  window.confete = el => {
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement("span");
+      c.className = "confete";
+      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
+      c.style.left = `${x}px`; c.style.top = `${y}px`;
+      c.style.background = cores[i % cores.length];
+      c.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+      c.style.setProperty("--dy", `${Math.sin(ang) * dist + 80}px`);
+      c.style.setProperty("--r", `${Math.random() * 720 - 360}deg`);
+      document.body.append(c);
+      setTimeout(() => c.remove(), 1200);
+    }
+  };
+})();
