@@ -113,7 +113,7 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
       if (ph < 3) window.miku?.("brava", "Cuidado! pH " + virgula(ph) + " é <b>muito ácido</b>, tipo suco gástrico.");
       else if (ph > 11) window.miku?.("brava", "pH " + virgula(ph) + " é <b>muito básico</b>! Coisa de produto de limpeza, não encosta.");
       else if (Math.abs(ph - 7) < 0.3) window.miku?.("feliz", "Neutro, igual água pura. <b>Paz</b>. 😌");
-      else window.miku?.("explicando", ph < 7 ? "Levemente ácido, tipo café ou refrigerante." : "Levemente básico, tipo água do mar ou creme dental.");
+      else window.miku?.("explicando", ph < 7 ? "Levemente ácido, tipo café ou leite." : "Levemente básico, tipo água do mar ou creme dental.");
     });
   }
 

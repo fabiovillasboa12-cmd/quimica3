@@ -246,12 +246,12 @@ document.querySelectorAll('[data-sim="lechatelier"]').forEach(root => {
 
   const casos = {
     addN2: ["dir", "Adicionando N<sub>2</sub>, o sistema tenta <b>consumir o excesso</b>: a reação direta acelera e o equilíbrio se desloca para a <b>direita</b>, formando mais NH<sub>3</sub>."],
-    remNH3: ["dir", "Retirando NH<sub>3</sub>, o sistema tenta <b>repor o que foi retirado</b>: o equilíbrio se desloca para a <b>direita</b>. Na indústria, a amônia é retirada continuamente para aumentar o rendimento."],
+    remNH3: ["dir", "Retirando NH<sub>3</sub>, o sistema tenta <b>repor o que foi retirado</b>: o equilíbrio se desloca para a <b>direita</b>."],
     addNH3: ["esq", "Adicionando NH<sub>3</sub>, o sistema consome o excesso: o equilíbrio se desloca para a <b>esquerda</b>, regenerando N<sub>2</sub> e H<sub>2</sub>."],
     pMais: ["dir", "Aumentar a pressão desloca o equilíbrio para o lado de <b>menor volume gasoso</b>. À esquerda há 4 mol de gás (1 N<sub>2</sub> + 3 H<sub>2</sub>), à direita só 2 mol (NH<sub>3</sub>): deslocamento para a <b>direita</b>."],
     pMenos: ["esq", "Diminuir a pressão favorece o lado de <b>maior volume gasoso</b> (4 mol à esquerda): o equilíbrio se desloca para a <b>esquerda</b>."],
     tMais: ["esq", "A reação direta é <b>exotérmica</b> (ΔH &lt; 0). Aquecer favorece o sentido <b>endotérmico</b>, que absorve o calor: deslocamento para a <b>esquerda</b>, e o rendimento de NH<sub>3</sub> diminui."],
-    tMenos: ["dir", "Resfriar favorece o sentido <b>exotérmico</b>, que repõe o calor retirado: deslocamento para a <b>direita</b>. Porém, a reação fica lenta. Por isso a indústria usa um meio-termo (cerca de 450–500 °C)."],
+    tMenos: ["dir", "Resfriar favorece o sentido <b>exotérmico</b>, que repõe o calor retirado: deslocamento para a <b>direita</b>. Porém, a reação fica lenta. Por isso a indústria usa um meio-termo (cerca de 500 °C)."],
     cat: ["nenhum", "O catalisador acelera <b>igualmente</b> as reações direta e inversa. O equilíbrio é atingido <b>mais rápido</b>, mas <b>não se desloca</b>: o rendimento e a constante de equilíbrio não mudam."],
   };
 
