@@ -383,6 +383,9 @@ a.card:hover .arrow { color: #fff; }
 .video-row.wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
 .video-box.wide { aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--line); background: #000; }
 .video-box.wide video { object-fit: contain; }
+.video-box.yt { padding: 0; border: 1px solid var(--line); background: #000; box-shadow: 0 18px 50px rgba(139,92,246,.18); }
+.video-link { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--roxo-2); }
+.video-link:hover { color: #fff; }
 .video-title { font-size: 20px; font-weight: 700; margin: -6px 0 14px; }
 .video-row p { color: var(--soft); }
 .video-points { margin: 4px 0 0 20px; color: var(--soft); font-size: 15.5px; }
