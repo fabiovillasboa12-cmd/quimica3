@@ -11,9 +11,10 @@ const SITE = {
     { href: "index.html", nome: "Apresentação" },
     { href: "cinetica.html", nome: "Cinética Química" },
     { href: "equilibrio.html", nome: "Equilíbrio Químico" },
-    { href: "equilibrio-ionico.html", nome: "Equilíbrio iônico da água" },
-    { href: "audiovisual.html", nome: "Produção Audiovisual" },
-    { href: "enem.html", nome: "De Olho no ENEM" },
+    { href: "equilibrio-ionico.html", nome: "Equilíbrio iônico" },
+    { href: "audiovisual.html", nome: "Audiovisual" },
+    { href: "enem.html", nome: "ENEM" },
+    { href: "referencias.html", nome: "Referências" },
   ],
 };
 
@@ -265,12 +266,17 @@ const virgula = (v, d = 1) => v.toFixed(d).replace(".", ",");
       "Faz o teste do <b>repolho-roxo</b> em casa. Fica lindo (e é ciência).",
     ],
     "audiovisual.html": [
-      "Esse vídeo foi gravado pelo <b>nosso grupo</b>! Dá o play aí.",
+      "Os dois vídeos foram gravados pelo <b>nosso grupo</b>! Dá o play aí.",
+      "No vídeo 2, as bolhas são <b>CO<sub>2</sub></b>: o bicarbonato neutralizando o ácido.",
       "O KI é o catalisador: ele acelera tudo e <b>não é consumido</b>.",
     ],
     "enem.html": [
       "Tenta resolver <b>antes</b> de abrir a resolução, hein!",
       "ENEM ama perguntar de <b>Le Chatelier</b> e <b>catalisador</b>. Anota aí.",
+    ],
+    "referencias.html": [
+      "Tudo que eu falo saiu <b>dos livros</b>! Olha aqui a lista completinha.",
+      "Cada página tem as fontes no final, e aqui tá tudo junto numa tabela.",
     ],
   };
   const pagina = location.pathname.split("/").pop() || "index.html";

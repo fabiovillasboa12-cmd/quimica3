@@ -881,3 +881,23 @@ a.card:hover, .grid > .card:hover { transform: translateY(-4px); border-color: r
   .carimbo.mostra { animation: none; transform: rotate(-12deg); opacity: 1; }
   .gangorra .viga, .tubo-liquido, .regua-marca { transition: none; }
 }
+
+/* ===== Fotos do grupo nas páginas ===== */
+.foto-nossa { margin: 34px 0 0; display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 28px; align-items: center;
+  padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(139,92,246,.06); }
+.foto-nossa img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius) - 4px); display: block; }
+.foto-nossa figcaption { color: var(--soft); font-size: 15.5px; line-height: 1.65; }
+.foto-nossa figcaption .kicker { display: block; margin-bottom: 6px; }
+.foto-nossa figcaption strong { display: block; color: #fff; font-size: 19px; margin-bottom: 6px; }
+.foto-nossa figcaption a { color: var(--roxo-2); white-space: nowrap; }
+@media (max-width: 640px) { .foto-nossa { grid-template-columns: 1fr; } .foto-nossa img { max-width: 320px; } }
+
+/* ===== Página de referências ===== */
+.refs-livros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.refs-livros .livro { padding: 20px 22px; border: 1px solid var(--line); border-left: 3px solid var(--roxo); border-radius: var(--radius); background: rgba(139,92,246,.06); }
+.refs-livros .livro .kicker { display: block; margin-bottom: 8px; }
+.refs-livros .livro p { margin: 0; color: var(--soft); }
+.tabela-fontes td { vertical-align: top; font-size: 15px; }
+.tabela-fontes td:first-child a { color: var(--roxo-2); font-weight: 600; white-space: nowrap; }
+.content-block p a { color: var(--roxo-2); }
+@media (max-width: 640px) { .refs-livros { grid-template-columns: 1fr; } }
